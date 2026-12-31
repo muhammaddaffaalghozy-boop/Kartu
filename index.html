@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3dcd8">
+  <title>Untuk My Favorite Girl</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23b3163a' d='M16 29C-6 14 6-1 16 9 26-1 38 14 16 29Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Sacramento&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="adegan" role="img" aria-label="Buket 3D berisi empat mawar merah dan empat tulip putih"></canvas>
+
+  <div class="atas">
+    <button id="lewati" class="pil" hidden>Lewati animasi</button>
+    <button id="suara" class="pil" hidden aria-pressed="true">♪ Musik: nyala</button>
+  </div>
+
+  <section id="pembuka" class="pembuka">
+    <p class="kecil">Sebuah kartu untuk</p>
+    <h1 id="penerima"></h1>
+    <button id="buka" class="tombol">Buka Kartu</button>
+  </section>
+
+  <section id="surat" class="surat" hidden aria-label="Isi kartu">
+    <article class="kertas">
+      <span class="lubang" aria-hidden="true"></span>
+      <p id="salam" class="salam"></p>
+      <p id="pesan"></p>
+      <p id="penutup"></p>
+      <p id="pengirim" class="pengirim"></p>
+    </article>
+  </section>
+
+  <nav id="aksi" class="aksi" hidden>
+    <button id="tombolVideo" class="tombol">▶ Ada video untukmu</button>
+    <div class="baris">
+      <button id="tombolBuket" class="pil">Lihat buket</button>
+      <button id="ulang" class="pil">Putar ulang</button>
+    </div>
+  </nav>
+
+  <div id="layarVideo" class="layar" hidden role="dialog" aria-modal="true" aria-label="Video">
+    <div class="bingkai" id="bingkai"></div>
+    <a id="diYoutube" class="tautan" target="_blank" rel="noopener">Buka di YouTube</a>
+    <button id="tutup" class="pil">Tutup</button>
+  </div>
+
+  <audio id="lagu" preload="auto"></audio>
+  <script src="data.js"></script>
+  <script src="scene.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
