@@ -15,24 +15,40 @@
 
   /* Musik: mulai dan diulang dari detik yang dipilih */
   const lagu = $("lagu");
-  let mauMusik = Boolean(d.musik);
-  if (d.musik) lagu.src = d.musik;
-  const keAwal = () => { lagu.currentTime = d.mulaiDetik || 0; };
-  const putarLagu = () => { if (mauMusik) lagu.play().catch(() => label(false)); };
-  const mainkanDariAwal = () => {
-    if (lagu.readyState >= 1) keAwal();
-    else lagu.addEventListener("loadedmetadata", keAwal, { once: true });
-    putarLagu();
-  };
-  const label = (nyala) => {
-    mauMusik = nyala;
-    $("suara").textContent = `♪ Musik: ${nyala ? "nyala" : "mati"}`;
+  // File musik dicari di beberapa tempat, jadi tidak harus berada di folder assets
+  const calon = d.musik ? [...new Set([d.musik, "musik.mp3", "assets/musik.mp3"])] : [];
+  let urutan = 0, mauMusik = calon.length > 0, dibuka = false, hilang = false;
+
+  const tombolSuara = () => {
+    const nyala = !lagu.paused;
+    $("suara").textContent = hilang ? "♪ File musik tidak ditemukan"
+      : `♪ Musik: ${nyala ? "nyala" : "mati, ketuk"}`;
     $("suara").setAttribute("aria-pressed", nyala);
   };
+  const keAwal = () => { lagu.currentTime = d.mulaiDetik || 0; };
+  const putarLagu = () => { if (mauMusik && !hilang) lagu.play().catch(tombolSuara); };
+  const mainkanDariAwal = () => {
+    if (lagu.readyState >= 1) keAwal(); // kalau belum siap, diatur saat loadedmetadata
+    putarLagu();
+  };
+  lagu.addEventListener("loadedmetadata", keAwal);
+  lagu.addEventListener("play", tombolSuara);
+  lagu.addEventListener("pause", tombolSuara);
   lagu.addEventListener("ended", () => { keAwal(); putarLagu(); });
-  lagu.addEventListener("error", () => { $("suara").hidden = true; });
+  lagu.addEventListener("error", () => {
+    if (++urutan < calon.length) {
+      lagu.src = calon[urutan];
+      if (dibuka) putarLagu();
+    } else {
+      hilang = true;
+      console.warn("File musik tidak ditemukan. Sudah dicari:", calon.join(", "));
+      tombolSuara();
+    }
+  });
+  if (calon.length) lagu.src = calon[0];
   $("suara").onclick = () => {
-    label(lagu.paused);
+    if (hilang) return alert("File musik belum ada di website. Upload file bernama musik.mp3 (huruf kecil semua) ke repository GitHub, lalu muat ulang halaman.");
+    mauMusik = lagu.paused;
     if (mauMusik) putarLagu(); else lagu.pause();
   };
 
@@ -114,7 +130,9 @@
     $("tombolBuket").textContent = "Lihat buket";
     $("suara").hidden = !d.musik;
     $("lewati").hidden = false;
-    label(Boolean(d.musik));
+    dibuka = true;
+    mauMusik = calon.length > 0;
+    tombolSuara();
     mainkanDariAwal();
     if (!adegan || tenang) {
       adegan?.selesaikan();
